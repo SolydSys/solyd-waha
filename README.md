@@ -4,55 +4,67 @@
   <img src="./logo.png" style='border-radius: 50%' width='150'/>
 </p>
 
-**WAHA** - **W**hats**A**pp **H**TTP **A**PI (REST API) that you can install on your own server and run in less than 5 minutes!
+**WAHA** — **W**hats**A**pp **H**TTP **A**PI é uma API REST que você pode
+instalar em seu próprio servidor e executar em menos de cinco minutos.
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/devlikeapro/waha)](https://hub.docker.com/r/devlikeapro/waha)
+> [!NOTE]
+> Este repositório é um fork público mantido pela
+> [SolydSys](https://github.com/SolydSys). O projeto oficial é desenvolvido por
+> [devlikeapro/waha](https://github.com/devlikeapro/waha). Consulte o
+> [guia de manutenção da SolydSys](docs/GUIA-SOLYDSYS.md) antes de atualizar ou
+> personalizar este fork.
 
-- Documentation: [https://waha.devlike.pro/](https://waha.devlike.pro/)
-- Dashboard Example: [https://waha.devlike.pro/dashboard](https://waha.devlike.pro/dashboard)
-- Swagger Example: [https://waha.devlike.pro/swagger](https://waha.devlike.pro/swagger)
+[![Downloads no Docker](https://img.shields.io/docker/pulls/devlikeapro/waha)](https://hub.docker.com/r/devlikeapro/waha)
 
-# Tables of Contents
+- Documentação oficial: [https://waha.devlike.pro/](https://waha.devlike.pro/)
+- Exemplo do Dashboard: [https://waha.devlike.pro/dashboard](https://waha.devlike.pro/dashboard)
+- Exemplo do Swagger: [https://waha.devlike.pro/swagger](https://waha.devlike.pro/swagger)
+- Fork da SolydSys: [https://github.com/SolydSys/solyd-waha](https://github.com/SolydSys/solyd-waha)
+
+## Sumário
 
 <!-- toc -->
 
-- [Quick start](#quick-start)
-  * [Requirements](#requirements)
-  * [Send your first message](#send-your-first-message)
-    + [1. Download image](#1-download-image)
-    + [2. Run WhatsApp HTTP API](#2-run-whatsapp-http-api)
-    + [3. Start a new session](#3-start-a-new-session)
-    + [4. Get and scan QR](#4-get-and-scan-qr)
-    + [5. Get the screenshot](#5-get-the-screenshot)
-    + [6. Send a text message](#6-send-a-text-message)
-  * [What is next?](#what-is-next)
-- [Development](#development)
-  * [Start the project](#start-the-project)
+- [Início rápido](#início-rápido)
+  - [Requisitos](#requisitos)
+  - [Envie sua primeira mensagem](#envie-sua-primeira-mensagem)
+    - [1. Baixe a imagem](#1-baixe-a-imagem)
+    - [2. Execute a API HTTP do WhatsApp](#2-execute-a-api-http-do-whatsapp)
+    - [3. Inicie uma nova sessão](#3-inicie-uma-nova-sessão)
+    - [4. Obtenha e escaneie o QR Code](#4-obtenha-e-escaneie-o-qr-code)
+    - [5. Obtenha a captura de tela](#5-obtenha-a-captura-de-tela)
+    - [6. Envie uma mensagem de texto](#6-envie-uma-mensagem-de-texto)
+  - [O que fazer agora?](#o-que-fazer-agora)
+- [Desenvolvimento](#desenvolvimento)
+  - [Inicie o projeto](#inicie-o-projeto)
 
 <!-- tocstop -->
 
-# Quick start
+## Início rápido
 
-## Requirements
+### Requisitos
 
-Only thing that you must have - installed docker. Please follow the original
-instruction <a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener">how to install docker -></a>.
+O único requisito é ter o Docker instalado. Siga as
+<a href="https://docs.docker.com/get-docker/" target="_blank" rel="noopener">instruções oficiais de instalação do Docker</a>.
 
-When you are ready - come back and follows the below steps to send the first text message to WhatsApp via HTTP API!
+Depois da instalação, siga as etapas abaixo para enviar sua primeira mensagem
+de texto ao WhatsApp por meio da API HTTP.
 
-## Send your first message
+### Envie sua primeira mensagem
 
-Let's go over steps that allow you to send your first text message via WhatsApp HTTP API!
+Estas etapas permitem enviar sua primeira mensagem de texto pela API HTTP do
+WhatsApp.
 
-### 1. Download image
+#### 1. Baixe a imagem
 
-Assuming you have installed [Docker](https://docs.docker.com/get-docker/), let's download the image.
-
+Com o [Docker](https://docs.docker.com/get-docker/) instalado, baixe a imagem
+oficial do WAHA:
 
 ```bash
 docker pull devlikeapro/waha
 ```
 
+Para o **➕ WAHA Plus**, autentique-se e baixe a imagem correspondente:
 
 ```bash
 docker login -u devlikeapro -p {KEY}
@@ -60,111 +72,126 @@ docker pull devlikeapro/waha-plus
 docker logout
 ```
 
-Read more about how to get `PASSWORD` for [**➕ WAHA Plus**](https://waha.devlike.pro/docs/how-to/waha-plus/)
+Saiba como obter acesso ao
+[**➕ WAHA Plus**](https://waha.devlike.pro/docs/how-to/waha-plus/).
 
-### 2. Run WhatsApp HTTP API
+#### 2. Execute a API HTTP do WhatsApp
 
-Run WhatsApp HTTP API:
+Execute a API HTTP do WhatsApp:
 
 ```bash
 docker run -it --rm -p 3000:3000/tcp --name waha devlikeapro/waha
 
-# It prints logs and the last line must be
+# O comando exibe os logs; a última linha deve ser:
 # WhatsApp HTTP API is running on: http://[::1]:3000
 ```
 
-Open the link in your browser [http://localhost:3000/](http://localhost:3000/) and you'll see API documentation
-(Swagger).
+Abra [http://localhost:3000/](http://localhost:3000/) no navegador para acessar
+a documentação da API no Swagger.
 
+#### 3. Inicie uma nova sessão
 
-### 3. Start a new session
+Para iniciar uma sessão, mantenha por perto o celular que possui o aplicativo
+WhatsApp instalado.
 
-To start a new session you should have your mobile phone with installed WhatsApp application close to you.
+Consulte também as
+<a href="https://faq.whatsapp.com/381777293328336/?helpref=hc_fnav" target="_blank">instruções do WhatsApp para conectar um aparelho</a>.
 
-Please go and read how what we'll need to a bit
-later:
-<a href="https://faq.whatsapp.com/381777293328336/?helpref=hc_fnav" target="_blank">
-How to log in - the instruction on WhatsApp site
-</a>
+No Swagger, localize `POST /api/sessions`, clique em **Try it out** e depois em
+**Execute**.
 
-When your ready - find `POST /api/sessions`, click on **Try it out**, then **Execute** a bit below.
+Exemplo de payload:
 
-
-The example payload:
 ```json
 {
   "name": "default"
 }
 ```
 
+No WAHA Plus, valores diferentes para `name` permitem iniciar múltiplas sessões
+(contas do WhatsApp) em um único contêiner Docker.
 
-By using the request with `name` values you can start multiple session (WhatsApp accounts) inside the single docker container in Plus
+#### 4. Obtenha e escaneie o QR Code
 
+Localize `GET /api/screenshot` e execute a requisição para exibir o QR Code.
 
-### 4. Get and scan QR
+**Escaneie o QR Code usando o aplicativo WhatsApp do celular.**
 
-Find `GET /api/screenshot` and execute it, it shows you QR code.
+#### 5. Obtenha a captura de tela
 
+Alguns segundos depois de escanear o QR Code, execute novamente
+`GET /api/screenshot`. A requisição exibirá uma captura da instância do
+WhatsApp. Se a captura estiver disponível, a sessão está pronta para enviar
+mensagens.
 
-**Scan the QR with your cell phone's WhatsApp app.**
+#### 6. Envie uma mensagem de texto
 
+Localize `POST /api/sendText` no
+[Swagger](http://localhost:3000/) e informe o `chatId`. Use o número de telefone
+no formato internacional, sem o símbolo `+`, e acrescente `@c.us` ao final.
 
-### 5. Get the screenshot
+Para o número `12132132131`, o `chatId` será `12132132131@c.us`.
 
-Execute `GET /api/screenshot` after a few seconds after scanning the QR - it'll show you the screenshot of you Whatsapp
-instance. If you can get the actual screenshot - then you're ready to start sending messages!
+Exemplo de payload:
 
-
-### 6. Send a text message
-
-Let's send a text message - find `POST /api/sendText`  in [swagger](http://localhost:3000/) and change `chatId` this
-way: use a phone international phone number without `+` symbol and add `@c.us` at the end.
-
-For phone number `12132132131` the `chatId` is  `12132132131@c.us`.
-
-The example payload:
 ```json
 {
   "chatId": "12132132130@c.us",
-  "text": "Hi there!",
+  "text": "Olá!",
   "session": "default"
 }
 ```
 
-Also, you can use `curl` and send POST request like this:
+Também é possível enviar uma requisição `POST` usando `curl`:
 
 ```bash
-# Phone without +
+# Número de telefone sem o símbolo +
 export PHONE=12132132130
-curl -d "{\"chatId\": \"${PHONE}@c.us\", \"text\": \"Hello from WhatsApp HTTP API\" }" -H "Content-Type: application/json" -X POST http://localhost:3000/api/sendText
+curl -d "{\"chatId\": \"${PHONE}@c.us\", \"text\": \"Olá pelo WhatsApp HTTP API\" }" -H "Content-Type: application/json" -X POST http://localhost:3000/api/sendText
 ```
 
-## What is next?
-[Go and read the full documentation!](https://waha.devlike.pro/docs/overview/introduction/)
+### O que fazer agora?
 
-# Development
+[Consulte a documentação oficial completa do WAHA.](https://waha.devlike.pro/docs/overview/introduction/)
 
-## Start the project
-1. Clone the repository
-2. Make sure you're using node>=22 (check [.nvmrc](/.nvmrc) to get the version)
-3. Install the **whatsapp-rust-bridge prerequisites**:
- ```bash
-# Bun runtime used by whatsapp-rust-bridge prepare scripts
-curl -fsSL https://bun.sh/install | bash -s -- bun-v1.3.9
+## Desenvolvimento
 
-# Rust nightly toolchain used for whatsapp-rust-bridge
-curl -fsSL https://sh.rustup.rs | bash -s -- -y --default-toolchain nightly-2026-01-30
-rustup target add wasm32-unknown-unknown
-cargo install wasm-pack --vers 0.14.0 --locked
-```
+### Inicie o projeto
 
-4. Run the following commands:
-```bash
-# Install dependencies
-yarn install
-# Fetch and compile proto files
-yarn gows:proto
-# Run
-yarn start
-# open http://localhost:3000
-```
+1. Clone o fork da SolydSys e acesse a branch de customizações:
+
+   ```bash
+   git clone https://github.com/SolydSys/solyd-waha.git
+   cd solyd-waha
+   git switch solyd
+   ```
+
+2. Verifique se você está usando Node.js 22 ou superior. Consulte
+   [.nvmrc](/.nvmrc) para confirmar a versão.
+
+3. Instale os pré-requisitos do **whatsapp-rust-bridge**:
+
+   ```bash
+   # Bun usado pelos scripts de preparação do whatsapp-rust-bridge
+   curl -fsSL https://bun.sh/install | bash -s -- bun-v1.3.9
+
+   # Toolchain nightly do Rust usado pelo whatsapp-rust-bridge
+   curl -fsSL https://sh.rustup.rs | bash -s -- -y --default-toolchain nightly-2026-01-30
+   rustup target add wasm32-unknown-unknown
+   cargo install wasm-pack --vers 0.14.0 --locked
+   ```
+
+4. Execute os comandos:
+
+   ```bash
+   # Instale as dependências
+   yarn install
+   # Obtenha e compile os arquivos proto
+   yarn gows:proto
+   # Inicie o projeto
+   yarn start
+   # Abra http://localhost:3000
+   ```
+
+Para atualizar o fork ou iniciar uma customização, siga o
+[guia de manutenção da SolydSys](docs/GUIA-SOLYDSYS.md).
