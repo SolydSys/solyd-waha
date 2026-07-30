@@ -182,7 +182,7 @@ rg -n '^## (Finalidade do fork|Responsabilidades|Estratégia de branches|Clonar 
 rg -n 'git merge --ff-only upstream/core|git merge core|devlikeapro/waha|SolydSys/solyd-waha|feature/<nome>|fix/<nome>' docs/GUIA-SOLYDSYS.md
 ```
 
-Expected: as nove seções e todos os contratos operacionais são encontrados.
+Expected: as oito seções e todos os contratos operacionais são encontrados.
 
 - [ ] **Step 4: Commitar o guia**
 
